@@ -1,0 +1,3 @@
+# Personal direct exceptions. One rule per line, without a policy.
+# Grok attachment storage works better over a direct connection.
+DOMAIN,agent-stores.s3.us-east-1.amazonaws.com

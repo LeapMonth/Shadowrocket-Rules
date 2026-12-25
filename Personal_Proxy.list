@@ -1,0 +1,3 @@
+# Personal proxy exceptions. One rule per line, without a policy.
+# Match AWS before the broader Amazon shopping rule.
+DOMAIN-SUFFIX,aws.amazon.com

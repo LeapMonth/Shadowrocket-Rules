@@ -1,72 +1,74 @@
-> 如需Clash版本 → [请点击此处](https://github.com/LingJingMaster/Clash-Rules)
+# Shadowrocket 分流配置
 
----
+适合主要在中国大陆使用 iPhone 的用户。国内网站、Apple、微软常规服务、购物和金融服务默认直连。需要代理的流量共用 **🚀 节点选择**，地区组均为手动选择。
 
-# 小火箭 Shadowrocket Config
+配置只包含规则。请自行添加 WgetCloud 或其他服务商的节点订阅。
 
-一份开箱即用的 小火箭 Shadowrocket 规则配置
-- 支持前沿的苹果智能（Apple Intelligence）
-- 在新规下的香港券商访问
-- 导入后添加自己的节点或订阅即可使用
+## 导入与更新
 
-## 快速开始
+[下载 Shadowrocket.conf](https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/Shadowrocket.conf) · [查看分流配置](./Shadowrocket.conf)
 
-1. 复制配置文件的 Raw 链接：
-   `https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/Shadowrocket.conf`
-2. 打开 Shadowrocket → 配置 → 右上角 `+` → 粘贴链接 → 下载
-3. 点击已下载的配置，设为使用中（✔️）
-4. 首页添加你自己的节点或订阅
-5. 连通性测试，选择可用节点连接
+```text
+https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/Shadowrocket.conf
+```
 
-也可以扫描下方二维码获取同一配置链接。配置不包含代理节点，导入后需添加自己的节点或订阅。
+[<img src="./Shadowrocket.png" width="220" alt="扫码获取上方配置地址">](https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/Shadowrocket.conf)
 
-[<img src="./Shadowrocket.png" width="240" alt="LeapMonth Shadowrocket 配置二维码">](https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/Shadowrocket.conf)
+1. 在 Shadowrocket 首页添加节点订阅，选中一个可用节点。
+2. 打开「配置」，点右上角「+」，粘贴上方地址，下载并启用配置。也可以扫描二维码获取相同地址。
+3. 将首页「全局路由」设为「配置」。在策略组中打开 **🚀 节点选择**，按下表选择一种方式。
+4. 从旧版升级时，更新主配置和规则集。检查两份个人规则均已加载，并核对 Apple、微软、购物和金融组是否保留了旧选择。
 
-## 分流规则
+| 主节点选择 | 生效方式 |
+| --- | --- |
+| `PROXY`（首选） | 跟随 Shadowrocket 首页选中的节点。日常只需在首页切换。 |
+| 香港、台湾、日本、美国、其他节点 | 在对应地区组内手动选定具体节点。首页切换不会替你更改地区组的选择。 |
+| `DIRECT` 或 `REJECT` | 所有跟随主节点的请求统一直连或拒绝。排查问题后记得恢复。 |
 
-更新已有配置后，请刷新规则集并核对策略组。若客户端保留了旧选择，可手动切换到下表的默认策略。直连失败时，可单独调整对应策略组。
+地区组按节点名称筛选。若某组为空，检查订阅名称或改用 `PROXY`。手动选择可避免客户端自动测速换线，服务商仍可能改变公网出口。
 
-| 服务 | 默认策略 | 覆盖范围 |
-|---|---|---|
-| 💳 国际支付 | DIRECT | Amazon Pay、PayPal、Wise、Stripe，优先于购物规则 |
-| 🛒 海外购物 | DIRECT | 美国 Amazon、eBay 及部分图片域名 |
-| 🏦 美国银行 | DIRECT | Chase、Bank of America、Citi、Amex 等 |
-| 🏦 汇丰香港、香港银行 | DIRECT | 汇丰香港及其他已收录的香港银行 |
-| 📈 券商服务 | DIRECT | 富途、长桥、老虎、盈透、嘉信等，可手动选择香港或美国节点 |
-| Ⓜ️ 微软账户 | DIRECT | 个人及工作账户登录、验证与账户管理 |
-| Ⓜ️ 微软服务 | 节点选择 | 其余命中 Microsoft 规则的服务 |
-| 📧 邮件服务 | DIRECT | Outlook、iCloud 及部分 Yahoo、Yandex 邮件端点 |
-| 📧 Gmail | PROXY | Gmail 网页和收发邮件，优先于 Google 规则 |
-| 🍏 苹果服务、🍎 苹果推送 | DIRECT | Apple 账户、App Store、iCloud、推送 |
-| 🤖 苹果智能 | DIRECT | Apple Intelligence、部分 Siri、搜索及中继域名，可手动切换美国节点 |
-| 🤖 AI 服务 | 美国节点 | ChatGPT、Claude 等 |
-| 🔍 谷歌服务 | 日本节点 | Google、Gemini 等 |
-| 📹 油管视频、📲 电报消息、🐱 代码托管 | 节点选择 | YouTube、Telegram、GitHub 等 |
-| 🧱 DNS 防泄露、🛡️ WebRTC 防泄露 | REJECT | 命中拦截规则的请求 |
-| 🏠 私有网络、🔒 国内服务 | DIRECT | 局域网、国内规则及 GEOIP CN |
-| 🌍 非中国、🐟 漏网之鱼 | PROXY | Global 规则和最终兜底 |
+## 默认分流
 
-规则按配置顺序匹配。分流依据是请求域名等信息，账户地区不参与判断。第三方登录、验证码等请求可能使用其他策略。购物规则排除 `aws.amazon.com` 及其子域名，也不整体直连 `amazonaws.com` 或 `cloudfront.net`。
+| 流量 | 默认策略 | 例外及范围 |
+| --- | --- | --- |
+| 国内服务、局域网 | 直连 | 微信、哔哩哔哩、豆包、DeepSeek、国内域名和中国大陆 IP |
+| Apple | 直连 | 账户、App Store、iCloud、推送和 Apple 智能共用苹果服务组。外部 ChatGPT 请求按实际域名分流。 |
+| Microsoft | 直连 | 登录、Outlook、Office、OneDrive 共用微软服务组。AI 列表中的 Copilot 和部分 Bing 域名走主节点。 |
+| 购物与支付 | 直连 | Amazon 美国站、eBay、PayPal、Wise、Stripe 等。Amazon Pay 优先匹配支付，AWS 控制台走主节点。 |
+| 银行与券商 | 直连 | 已收录的美国银行、香港银行、汇丰和券商可分组调整。 |
+| 其他邮件 | 直连 | 规则覆盖的 Yahoo、Yandex 等邮件端点 |
+| Google、Gmail、YouTube、Gemini | 主节点 | 同一入口，无需分别设置 |
+| ChatGPT、Claude、Telegram、GitHub 等 | 主节点 | 未命中其他规则的流量也走主节点 |
+| HTTPDNS、部分 WebRTC 流量 | 拒绝 | 仅限命中拦截规则的请求，指定 UDP 端口的国内流量优先放行 |
 
-## 本仓库规则集
+## 匹配顺序与例外
 
-- 购物与支付使用 `Amazon.list`、`Shopping.list`、`Payment.list`
-- 美国银行与微软账户使用 `US_Banks.list`、`Microsoft_Direct.list`
-- 苹果智能与其他 AI 分别使用 `AppleAI.list`、`AI.list`
-- Gmail 与其他邮箱分别使用 `Gmail.list`、`Mail.list`
+规则从上到下匹配。想知道某次请求为什么走代理，先在连接记录中查看目标域名和命中策略。
 
-## 规则集来源
+1. 先处理 UDP 端口、HTTPDNS 拦截和局域网，再匹配个人例外。
+2. 微信、百度、淘宝、京东等常用国内服务优先。支付、购物、微软、银行、券商和 Apple 等与国内域名表有重叠的服务先归入各自策略组，再查询国内域名表。
+3. 接着匹配 Google 等代理服务、Apple 补充规则和其他邮件。较宽的国内规则包含整个 `.cn` 后缀，因此排在 `google.cn` 等例外之后。
+4. 最后用 `GEOIP,CN` 判断剩余目标，命中则走国内服务，其余交给主节点。新版不再加载两份 Global 列表。
 
-- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) — 主要规则集
-- [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules) — AI 服务补充规则
-- `Apple.list` 基于 blackmatrix7 Apple 规则，并配套加载 `Apple_Domain.list`，补充 iCloud Photos / Apple CDN 直连域名
-- `HK_Broker.list` 补充富途 / moomoo / 长桥 / 老虎 / 雪盈 / 盈透 / TradeUP / Schwab 证券域名及交易 IP 段
-- `HSBC_HK.list` 与 `HK_Banks_Direct.list` 收录香港银行网站及 App 服务域名
+### 自定义规则
 
-## Star History
+只需在对应文件中每行添加一条规则，策略由主配置指定。两份列表同时命中时，直连优先。
 
-[![Star History Chart](https://api.star-history.com/chart?repos=lingjingmaster/shadowrocket-rules&type=date&legend=top-left)](https://www.star-history.com/?repos=lingjingmaster%2Fshadowrocket-rules&type=date&legend=top-left)
+| 文件 | 用途 | 格式示例 |
+| --- | --- | --- |
+| [Personal_Direct.list](./Personal_Direct.list) | 强制直连单个域名 | `DOMAIN,login.example.com` |
+| [Personal_Proxy.list](./Personal_Proxy.list) | 主域名及子域名走主节点 | `DOMAIN-SUFFIX,example.org` |
 
-## License
+提交到订阅所指向的分支后，在手机上刷新规则集。此仓库公开，请勿写入订阅密钥、账号或敏感内部地址。共享云平台优先按具体主机名添加例外。
 
-MIT
+## 验证与排查
+
+- **升级后仍走旧节点**　检查全局路由、当前启用的配置、规则集更新时间和策略组已保存的选择。
+- **同一个 App 出现多个出口**　区分账户、第三方登录和图片等域名。优先检查实际登录请求，按需添加精确例外。
+- **想确认出口是否稳定**　先确认测试网站命中主节点，再比较重连、切换 Wi-Fi 与蜂窝网络、刷新订阅前后的公网 IP。单次网页测试只能说明该次请求的出口。
+
+## 来源与许可
+
+基于 [LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)，使用 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的第三方规则，部分 AI 规则参考 [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)。第三方列表会独立更新。
+
+[MIT 许可证](./LICENSE) · [原作者的 Clash 配置](https://github.com/LingJingMaster/Clash-Rules)
