@@ -1,6 +1,6 @@
 # Shadowrocket 分流配置
 
-**默认直连，仅代理明确匹配的服务。** 未收录的 App 和网站默认使用当前 Wi-Fi 或蜂窝网络。Google、GitHub、Telegram 和部分 AI 服务共用 **🚀 节点选择**，地区组均为手动选择。
+**默认直连，仅代理明确匹配的服务。** 未收录的 App 和网站默认使用当前 Wi-Fi 或蜂窝网络。TikTok、海外社交平台、Google、GitHub、Telegram 和部分 AI 服务共用 **🚀 节点选择**，地区组均为手动选择。
 
 配置只包含规则。请自行添加 WgetCloud 或其他服务商的节点订阅。
 
@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 1. 在 Shadowrocket 首页添加节点订阅，选中一个可用节点。
 2. 打开「配置」，点右上角「+」，粘贴上方地址，下载并启用配置。也可以扫描二维码获取相同地址。
 3. 将首页「全局路由」设为「配置」。在策略组中打开 **🚀 节点选择**，按下表选择一种方式。
-4. 从旧版升级时，更新主配置和规则集。确认 [GitHub.list](./GitHub.list) 和两份个人规则均已加载。检查 **🐟 漏网之鱼**、**🛠 开发服务**、Apple、微软、购物和金融组均选中 `DIRECT`。
+4. 从旧版升级时，更新主配置和规则集。检查下方 10 份平台规则和两份个人规则是否均已加载。检查 **🐟 漏网之鱼**、**🛠 开发服务**、Apple、微软、购物和金融组均选中 `DIRECT`。
 
 | 主节点选择 | 生效方式 |
 | --- | --- |
@@ -39,8 +39,30 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 | 🛠 开发服务 | 直连 | GitLab、npm、Jira、Trello、Bitbucket、AWS 控制台等。切换此组会影响整组服务。 |
 | Google、Gmail、YouTube、Gemini | 主节点 | 同一入口，无需分别设置 |
 | ChatGPT、Claude、Telegram、GitHub 等 | 主节点 | [GitHub 专用列表](./GitHub.list) 不含 npm。AI 规则保留已知业务主机，移除了通用日志、客服和部分共享语音域名。 |
+| TikTok、Meta、X 等 | 主节点 | 见下方平台清单。抖音及其国内媒体域名仍默认直连。 |
 | HTTPDNS、部分 WebRTC 流量 | 拒绝 | 微信 DNS 和个人规则可以例外放行 HTTPDNS。指定 UDP 端口的国内流量优先放行 |
 | 🐟 漏网之鱼 | 直连 | 其余未匹配请求。可切换到主节点或拒绝。 |
+
+## 海外平台代理清单
+
+下列规则共用 **🚀 节点选择**。调整该组即可统一切换，无需逐个选择地区。
+
+| 规则文件 | 覆盖范围 |
+| --- | --- |
+| [TikTok.list](./TikTok.list) | TikTok 国际版、Shop、LIVE、短视频及静态资源 |
+| [Meta.list](./Meta.list) | Facebook、Messenger、Instagram、Threads、WhatsApp |
+| [Twitter.list](./Twitter.list) | X、Twitter、短链接与媒体 |
+| [Reddit.list](./Reddit.list) | Reddit、图片、视频和分享链接 |
+| [Discord.list](./Discord.list) | Discord、邀请链接和附件 |
+| [Messaging.list](./Messaging.list) | Signal、LINE |
+| [Knowledge.list](./Knowledge.list) | Wikipedia、Wikimedia、Medium |
+| [Dropbox.list](./Dropbox.list) | Dropbox、文件传输与分享 |
+| [Twitch.list](./Twitch.list) | Twitch、直播播放器与静态资源 |
+| [Pinterest.list](./Pinterest.list) | Pinterest、图片和短链接 |
+
+**TikTok 与抖音**　`tiktokd.net` 和 `tiktokd.org` 先匹配 TikTok 规则。字节跳动的共享域名、CloudFront 和 Akamai 不整体走代理。实际可用性还受平台地区政策、设备和网络环境影响。
+
+**语音与视频通话**　UDP 3478、5349、19302–19309 的规则优先于平台域名。中国大陆目标默认直连，其他目标默认拒绝。若消息正常但通话失败，请先检查连接记录是否命中「WebRTC 防泄露」以及节点是否支持 UDP。切换该组会影响所有使用这些端口的应用。
 
 ## 新网站打不开时
 
@@ -54,7 +76,7 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 
 1. 优先处理指定 UDP 端口、显式拦截和局域网。微信的 `dns.weixin.qq.com`、`dns.weixin.qq.com.cn` 和 `119.29.29.98/31` 使用国内服务组，默认允许访问这两个域名和两个 IP。
 2. 个人直连、个人代理先于通用 HTTPDNS 拦截。添加例外可能放行应用自己的 DNS 请求，建议按具体主机名配置。
-3. 微信、百度、淘宝等高频国内服务优先。随后匹配开发工具、购物、金融、Apple、AI 与微软，再处理 Google、GitHub 等服务及其他邮件。
+3. 微信、百度、淘宝等高频国内服务优先。随后匹配开发工具、购物、金融、Apple、AI 与微软，再处理 TikTok、海外社交和通信平台、Google、GitHub 等服务及其他邮件。
 4. 国内域名表放在明确的服务规则之后，避免 `.cn`、`aliyuncs.com` 等宽泛后缀覆盖 Google 和代码托管服务。未归类的 `windows.net` 和 `akadns.net` 主机跟随漏网之鱼。
 5. 其余请求先查国内域名和国内规则，再按 `GEOIP,CN` 判断。国内目标走国内服务，其余交给漏网之鱼。两组默认都直连，临时调整兜底时国内流量仍可保持直连。
 
@@ -79,6 +101,6 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 
 ## 来源与许可
 
-基于 [LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)，使用 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的第三方规则，部分 AI 规则参考 [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)。第三方列表会独立更新。
+基于 [LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)，使用 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的第三方规则，部分 AI 规则参考 [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)。新增平台域名参考 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/master/data)，筛选后由本仓库维护。其余外部规则集会独立更新。
 
 [MIT 许可证](./LICENSE) · [原作者的 Clash 配置](https://github.com/LingJingMaster/Clash-Rules)

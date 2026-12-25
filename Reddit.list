@@ -1,0 +1,10 @@
+# Reddit: web, mobile links, images and video
+DOMAIN-SUFFIX,redd.it
+DOMAIN-SUFFIX,reddit.com
+DOMAIN-SUFFIX,reddithelp.com
+DOMAIN-SUFFIX,redditmedia.com
+DOMAIN-SUFFIX,redditspace.com
+DOMAIN-SUFFIX,redditstatic.com
+DOMAIN-SUFFIX,reddituploads.com
+DOMAIN,reddit.app.link
+DOMAIN,reddit.map.fastly.net
