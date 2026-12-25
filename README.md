@@ -34,7 +34,7 @@
 | 📧 邮件服务 | DIRECT | Outlook、iCloud 及部分 Yahoo、Yandex 邮件端点 |
 | 📧 Gmail | PROXY | Gmail 网页和收发邮件，优先于 Google 规则 |
 | 🍏 苹果服务、🍎 苹果推送 | DIRECT | Apple 账户、App Store、iCloud、推送 |
-| 🤖 苹果智能 | 美国节点 | Apple Intelligence、部分 Siri、搜索及中继域名 |
+| 🤖 苹果智能 | DIRECT | Apple Intelligence、部分 Siri、搜索及中继域名，可手动切换美国节点 |
 | 🤖 AI 服务 | 美国节点 | ChatGPT、Claude 等 |
 | 🔍 谷歌服务 | 日本节点 | Google、Gemini 等 |
 | 📹 油管视频、📲 电报消息、🐱 代码托管 | 节点选择 | YouTube、Telegram、GitHub 等 |
