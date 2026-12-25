@@ -26,6 +26,12 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 
 主节点只保留代理选项。需要单独直连或拒绝时，请调整对应业务组或添加个人规则。地区组按节点名称筛选。若某组为空，检查订阅名称或改用 `PROXY`。手动选择可避免客户端自动测速换线，服务商仍可能改变公网出口。
 
+## IPv6
+
+已开启 `ipv6 = true` 和 `prefer-ipv6 = true`。这是地址族偏好，直连与代理仍由分流规则决定。实际能否使用 IPv6 取决于当前 Wi-Fi、蜂窝网络、DNS 和所选节点。
+
+更新配置后，可在 Wi-Fi 和蜂窝网络下分别测试直连网站与代理服务，在连接记录中核对命中策略。若某一网络下连接变慢或超时，可以先将 `prefer-ipv6` 改为 `false` 做对比，保留 IPv6 支持。
+
 ## 默认分流
 
 | 流量 | 默认策略 | 例外及范围 |
@@ -98,6 +104,26 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 - **升级后仍走旧节点**　检查全局路由、当前启用的配置、规则集更新时间和策略组已保存的选择。
 - **同一个 App 出现多个出口**　区分账户、第三方登录和图片等域名。优先检查实际登录请求，按需添加精确例外。
 - **想确认出口是否稳定**　先确认测试网站命中主节点，再比较重连、切换 Wi-Fi 与蜂窝网络、刷新订阅前后的公网 IP。单次网页测试只能说明该次请求的出口。
+
+## 外部规则审查
+
+2026-12-25 核对了主配置直接引用的 9 份外部列表。它们跟随 blackmatrix7 的 `master` 分支，核对时的[上游快照为 0b6897d](https://github.com/blackmatrix7/ios_rule_script/tree/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket)。下表日期取自文件头，条数按非空、非注释行计算。手机本地缓存需单独刷新。
+
+| 列表 | 上游更新时间 | 条数 | 策略与检查结果 |
+| --- | --- | ---: | --- |
+| Lan.list | 2026-10-20 | 142 | 私有网络。覆盖 IPv6 回环、唯一本地、链路本地及组播。 |
+| BlockHttpDNS.list | 2025-06-06 | 63 | 默认拒绝，包含 4 条 IPv6 地址。微信和个人例外优先。 |
+| BiliBili.list | 2025-06-06 | 127 | 国内服务。与上面的拦截表均含 `203.107.1.0/24`，直接访问该 IP 段时拦截优先。 |
+| YouTube.list | 2025-06-06 | 190 | 主节点。与 Google 重复的地址段走相同策略。关键词 `youtube` 可能匹配第三方域名。 |
+| Telegram.list | 2025-09-10 | 40 | 主节点。含第三方客户端、ASN 和较宽的 IP 段，建议优先复核。 |
+| GitLab.list | 2025-06-06 | 6 | 开发服务，默认直连。包含 Gitter。 |
+| Atlassian.list | 2025-06-06 | 5 | 开发服务，默认直连。切换该组也影响使用 `statuspage.io` 的其他服务。 |
+| China_Domain.list | 2026-06-22 | 3689 | 国内域名表。TikTok、海外服务和共享域名例外先匹配。 |
+| China.list | 2026-06-22 | 63 | 国内补充规则，含 `.cn`、`.ms` 和关键词。与上一份表配套，共 3752 条。 |
+
+**Telegram 覆盖范围**　[上游列表](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket/Telegram/Telegram.list) 的 `91.108.0.0/16` 和 `2a0a:f280::/29` 比 [Telegram 公布的网段](https://core.telegram.org/resources/cidr.txt) 更宽。官方列出的 `91.105.192.0/23` 和 `185.76.151.0/24` 未显式列入其 CIDR 规则，仍可能通过域名或 ASN 命中。本次保留现有规则，避免在没有连接记录的情况下改变第三方客户端的分流。
+
+**本仓库维护的列表**　其余 28 份由本仓库提供，不随外部项目自动更新。[Google.list](./Google.list) 与上游 2026-05-12 版本相比，保留了全部非关键词规则，去掉 5 条宽泛关键词，另有 28 条本地规则。直接覆盖会丢失定制。
 
 ## 来源与许可
 
