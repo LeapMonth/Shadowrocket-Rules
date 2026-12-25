@@ -1,0 +1,12 @@
+DOMAIN-SUFFIX,account.microsoft.com
+DOMAIN-SUFFIX,account.live.com
+DOMAIN-SUFFIX,login.live.com
+DOMAIN-SUFFIX,login.microsoftonline.com
+DOMAIN-SUFFIX,login.microsoft.com
+DOMAIN-SUFFIX,login.windows.net
+DOMAIN-SUFFIX,myaccount.microsoft.com
+DOMAIN-SUFFIX,account.activedirectory.windowsazure.com
+DOMAIN-SUFFIX,msauth.net
+DOMAIN-SUFFIX,msauthimages.net
+DOMAIN-SUFFIX,msftauth.net
+DOMAIN-SUFFIX,msftauthimages.net
