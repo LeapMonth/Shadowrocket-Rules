@@ -1,6 +1,6 @@
 # Shadowrocket 分流配置
 
-适合主要在中国大陆使用 iPhone 的用户。国内网站、Apple、微软常规服务、购物和金融服务默认直连。需要代理的流量共用 **🚀 节点选择**，地区组均为手动选择。
+**默认直连，仅代理明确匹配的服务。** 未收录的 App 和网站默认使用当前 Wi-Fi 或蜂窝网络。Google、GitHub、Telegram 和部分 AI 服务共用 **🚀 节点选择**，地区组均为手动选择。
 
 配置只包含规则。请自行添加 WgetCloud 或其他服务商的节点订阅。
 
@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 1. 在 Shadowrocket 首页添加节点订阅，选中一个可用节点。
 2. 打开「配置」，点右上角「+」，粘贴上方地址，下载并启用配置。也可以扫描二维码获取相同地址。
 3. 将首页「全局路由」设为「配置」。在策略组中打开 **🚀 节点选择**，按下表选择一种方式。
-4. 从旧版升级时，更新主配置和规则集。检查两份个人规则均已加载，并核对 Apple、微软、购物和金融组是否保留了旧选择。
+4. 从旧版升级时，更新主配置和规则集。确认 [GitHub.list](./GitHub.list) 和两份个人规则均已加载。检查 **🐟 漏网之鱼**、**🛠 开发服务**、Apple、微软、购物和金融组均选中 `DIRECT`。
 
 | 主节点选择 | 生效方式 |
 | --- | --- |
@@ -33,12 +33,20 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 | 国内服务、局域网 | 直连 | 微信、哔哩哔哩、豆包、DeepSeek、国内域名和中国大陆 IP |
 | Apple | 直连 | 账户、App Store、iCloud、推送和 Apple 智能共用苹果服务组。外部 ChatGPT 请求按实际域名分流。 |
 | Microsoft | 直连 | 登录、Outlook、Office、OneDrive 共用微软服务组。普通 Bing 搜索直连，已列出的 Copilot 入口和 `sydney.bing.com` 走主节点。 |
-| 购物与支付 | 直连 | Amazon 美国站、eBay、PayPal、Wise、Stripe 等。Amazon Pay 跟随海外购物，AWS 控制台走主节点。 |
+| 购物与支付 | 直连 | Amazon 美国站、eBay、PayPal、Wise、Stripe 等。Amazon Pay 跟随海外购物。 |
 | 银行与券商 | 直连 | 美国银行、香港银行、汇丰和券商可分组调整。渣打按主机名匹配，`www.sc.com` 的其他地区页面也会命中香港银行组。 |
 | 其他邮件 | 直连 | 规则覆盖的 Yahoo、Yandex 等邮件端点 |
+| 🛠 开发服务 | 直连 | GitLab、npm、Jira、Trello、Bitbucket、AWS 控制台等。切换此组会影响整组服务。 |
 | Google、Gmail、YouTube、Gemini | 主节点 | 同一入口，无需分别设置 |
-| ChatGPT、Claude、Telegram、GitHub 等 | 主节点 | 未命中其他规则的流量也走主节点 |
+| ChatGPT、Claude、Telegram、GitHub 等 | 主节点 | [GitHub 专用列表](./GitHub.list) 不含 npm。AI 规则保留已知业务主机，移除了通用日志、客服和部分共享语音域名。 |
 | HTTPDNS、部分 WebRTC 流量 | 拒绝 | 微信 DNS 和个人规则可以例外放行 HTTPDNS。指定 UDP 端口的国内流量优先放行 |
+| 🐟 漏网之鱼 | 直连 | 其余未匹配请求。可切换到主节点或拒绝。 |
+
+## 新网站打不开时
+
+1. 在连接记录中查看目标域名和命中策略。直连失败不会自动重试代理。
+2. 如果命中「漏网之鱼」，可以临时选「节点选择」测试。测试期间其他未匹配请求也会走代理，完成后恢复 `DIRECT`。
+3. 只想代理某个网站时，将具体域名写入 [Personal_Proxy.list](./Personal_Proxy.list)，无需长期切换整个兜底组。即使网站能打开，登录、语音或验证码仍可能依赖其他域名。
 
 ## 匹配顺序与例外
 
@@ -46,9 +54,9 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 
 1. 优先处理指定 UDP 端口、显式拦截和局域网。微信的 `dns.weixin.qq.com`、`dns.weixin.qq.com.cn` 和 `119.29.29.98/31` 使用国内服务组，默认允许访问这两个域名和两个 IP。
 2. 个人直连、个人代理先于通用 HTTPDNS 拦截。添加例外可能放行应用自己的 DNS 请求，建议按具体主机名配置。
-3. 微信、百度、淘宝等高频国内服务优先。随后匹配购物、金融、Apple、AI 与微软，再处理 Google、GitHub 等服务及其他邮件。
-4. 国内域名表放在明确的服务规则之后，避免 `.cn`、`aliyuncs.com` 等宽泛后缀覆盖 Google 和代码托管服务。未归类的 `windows.net` 和 `akadns.net` 主机单独按目标 IP 判断。
-5. 其余请求先查国内域名和国内规则，再按 `GEOIP,CN` 判断。国内目标走国内服务，其余跟随主节点。
+3. 微信、百度、淘宝等高频国内服务优先。随后匹配开发工具、购物、金融、Apple、AI 与微软，再处理 Google、GitHub 等服务及其他邮件。
+4. 国内域名表放在明确的服务规则之后，避免 `.cn`、`aliyuncs.com` 等宽泛后缀覆盖 Google 和代码托管服务。未归类的 `windows.net` 和 `akadns.net` 主机跟随漏网之鱼。
+5. 其余请求先查国内域名和国内规则，再按 `GEOIP,CN` 判断。国内目标走国内服务，其余交给漏网之鱼。两组默认都直连，临时调整兜底时国内流量仍可保持直连。
 
 [Apple](./Apple.list) 和 [Microsoft](./Microsoft_Direct.list) 采用本仓库维护的常用服务清单。共享云服务和 CDN 只按已知业务主机匹配，未收录的域名继续走后续规则。登录、网页和第三方资源可能使用不同的域名。
 
