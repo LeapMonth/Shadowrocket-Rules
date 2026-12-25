@@ -23,9 +23,8 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 | --- | --- |
 | `PROXY`（首选） | 跟随 Shadowrocket 首页选中的节点。日常只需在首页切换。 |
 | 香港、台湾、日本、美国、其他节点 | 在对应地区组内手动选定具体节点。首页切换不会替你更改地区组的选择。 |
-| `DIRECT` 或 `REJECT` | 所有跟随主节点的请求统一直连或拒绝。排查问题后记得恢复。 |
 
-地区组按节点名称筛选。若某组为空，检查订阅名称或改用 `PROXY`。手动选择可避免客户端自动测速换线，服务商仍可能改变公网出口。
+主节点只保留代理选项。需要单独直连或拒绝时，请调整对应业务组或添加个人规则。地区组按节点名称筛选。若某组为空，检查订阅名称或改用 `PROXY`。手动选择可避免客户端自动测速换线，服务商仍可能改变公网出口。
 
 ## 默认分流
 
@@ -33,22 +32,25 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 | --- | --- | --- |
 | 国内服务、局域网 | 直连 | 微信、哔哩哔哩、豆包、DeepSeek、国内域名和中国大陆 IP |
 | Apple | 直连 | 账户、App Store、iCloud、推送和 Apple 智能共用苹果服务组。外部 ChatGPT 请求按实际域名分流。 |
-| Microsoft | 直连 | 登录、Outlook、Office、OneDrive 共用微软服务组。AI 列表中的 Copilot 和部分 Bing 域名走主节点。 |
-| 购物与支付 | 直连 | Amazon 美国站、eBay、PayPal、Wise、Stripe 等。Amazon Pay 优先匹配支付，AWS 控制台走主节点。 |
-| 银行与券商 | 直连 | 已收录的美国银行、香港银行、汇丰和券商可分组调整。 |
+| Microsoft | 直连 | 登录、Outlook、Office、OneDrive 共用微软服务组。普通 Bing 搜索直连，已列出的 Copilot 入口和 `sydney.bing.com` 走主节点。 |
+| 购物与支付 | 直连 | Amazon 美国站、eBay、PayPal、Wise、Stripe 等。Amazon Pay 跟随海外购物，AWS 控制台走主节点。 |
+| 银行与券商 | 直连 | 美国银行、香港银行、汇丰和券商可分组调整。渣打按主机名匹配，`www.sc.com` 的其他地区页面也会命中香港银行组。 |
 | 其他邮件 | 直连 | 规则覆盖的 Yahoo、Yandex 等邮件端点 |
 | Google、Gmail、YouTube、Gemini | 主节点 | 同一入口，无需分别设置 |
 | ChatGPT、Claude、Telegram、GitHub 等 | 主节点 | 未命中其他规则的流量也走主节点 |
-| HTTPDNS、部分 WebRTC 流量 | 拒绝 | 仅限命中拦截规则的请求，指定 UDP 端口的国内流量优先放行 |
+| HTTPDNS、部分 WebRTC 流量 | 拒绝 | 微信 DNS 和个人规则可以例外放行 HTTPDNS。指定 UDP 端口的国内流量优先放行 |
 
 ## 匹配顺序与例外
 
 规则从上到下匹配。想知道某次请求为什么走代理，先在连接记录中查看目标域名和命中策略。
 
-1. 先处理 UDP 端口、HTTPDNS 拦截和局域网，再匹配个人例外。
-2. 微信、百度、淘宝、京东等常用国内服务优先。支付、购物、微软、银行、券商和 Apple 等与国内域名表有重叠的服务先归入各自策略组，再查询国内域名表。
-3. 接着匹配 Google 等代理服务、Apple 补充规则和其他邮件。较宽的国内规则包含整个 `.cn` 后缀，因此排在 `google.cn` 等例外之后。
-4. 最后用 `GEOIP,CN` 判断剩余目标，命中则走国内服务，其余交给主节点。新版不再加载两份 Global 列表。
+1. 优先处理指定 UDP 端口、显式拦截和局域网。微信的 `dns.weixin.qq.com`、`dns.weixin.qq.com.cn` 和 `119.29.29.98/31` 使用国内服务组，默认允许访问这两个域名和两个 IP。
+2. 个人直连、个人代理先于通用 HTTPDNS 拦截。添加例外可能放行应用自己的 DNS 请求，建议按具体主机名配置。
+3. 微信、百度、淘宝等高频国内服务优先。随后匹配购物、金融、Apple、AI 与微软，再处理 Google、GitHub 等服务及其他邮件。
+4. 国内域名表放在明确的服务规则之后，避免 `.cn`、`aliyuncs.com` 等宽泛后缀覆盖 Google 和代码托管服务。未归类的 `windows.net` 和 `akadns.net` 主机单独按目标 IP 判断。
+5. 其余请求先查国内域名和国内规则，再按 `GEOIP,CN` 判断。国内目标走国内服务，其余跟随主节点。
+
+[Apple](./Apple.list) 和 [Microsoft](./Microsoft_Direct.list) 采用本仓库维护的常用服务清单。共享云服务和 CDN 只按已知业务主机匹配，未收录的域名继续走后续规则。登录、网页和第三方资源可能使用不同的域名。
 
 ### 自定义规则
 

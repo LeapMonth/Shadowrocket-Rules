@@ -33,9 +33,16 @@ DOMAIN-KEYWORD,anthropic
 DOMAIN,http-intake.logs.us5.datadoghq.com
 
 # > Microsoft Copilot
-DOMAIN,copilot.microsoft.com
+# Keep these before Microsoft's account and Office suffixes.
+DOMAIN-SUFFIX,copilot.microsoft.com
+DOMAIN-SUFFIX,copilot.cloud.microsoft
+DOMAIN-SUFFIX,copilot.cloud.microsoft.com
+DOMAIN-SUFFIX,copilot.microsoft365.com
+DOMAIN-SUFFIX,copilotstudio.microsoft.com
+DOMAIN,m365.cloud.microsoft
 DOMAIN,sydney.bing.com
-DOMAIN,www.bing.com
+DOMAIN,copilot.microsoft.com.edgekey.net
+
 # > GitHub Copilot
 DOMAIN-SUFFIX,githubcopilot.com
 

@@ -2,7 +2,11 @@
 # DESC: Hong Kong banks other than HSBC HK and American Express
 
 # Standard Chartered Hong Kong
-URL-REGEX,^https?://www\.sc\.com/hk/
+# Match hosts without inspecting encrypted URL paths. www.sc.com is shared across regions.
+DOMAIN,www.sc.com
+DOMAIN,wealth.sc.com
+DOMAIN,online-banking.sc.com
+DOMAIN,www.online-banking.sc.com
 DOMAIN,api.sc.com
 DOMAIN-SUFFIX,standardchartered.com.hk
 DOMAIN-KEYWORD,standardchartered-hk
