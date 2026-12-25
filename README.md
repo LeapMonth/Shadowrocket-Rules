@@ -18,6 +18,10 @@
 4. 首页添加你自己的节点或订阅
 5. 连通性测试，选择可用节点连接
 
+也可以扫描下方二维码获取同一配置链接。配置不包含代理节点，导入后需添加自己的节点或订阅。
+
+[<img src="./Shadowrocket.png" width="240" alt="LeapMonth Shadowrocket 配置二维码">](https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/Shadowrocket.conf)
+
 ## 分流规则
 
 更新已有配置后，请刷新规则集并核对策略组。若客户端保留了旧选择，可手动切换到下表的默认策略。直连失败时，可单独调整对应策略组。
