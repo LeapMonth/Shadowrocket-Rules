@@ -1,0 +1,9 @@
+# Atlassian | Based on blackmatrix7/ios_rule_script
+# https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket/Atlassian/Atlassian.list
+# GPL-2.0: LICENSES/blackmatrix7-GPL-2.0.txt
+# Modified 2026-12-25 by LeapMonth: Leave shared Statuspage hosts to the default policy.
+
+DOMAIN-SUFFIX,atlassian.com
+DOMAIN-SUFFIX,bitbucket.org
+DOMAIN-SUFFIX,trello.com
+DOMAIN-SUFFIX,trellocdn.com

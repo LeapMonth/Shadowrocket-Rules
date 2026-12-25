@@ -1,0 +1,9 @@
+# GitLab | Based on blackmatrix7/ios_rule_script
+# https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket/GitLab/GitLab.list
+# GPL-2.0: LICENSES/blackmatrix7-GPL-2.0.txt
+# Modified 2026-12-25 by LeapMonth: Keep GitLab domains and assets. Gitter follows the default policy.
+
+DOMAIN-SUFFIX,gitlab-assets.oss-cn-hongkong.aliyuncs.com
+DOMAIN-SUFFIX,gitlab-static.net
+DOMAIN-SUFFIX,gitlab.com
+DOMAIN-SUFFIX,gitlab.net

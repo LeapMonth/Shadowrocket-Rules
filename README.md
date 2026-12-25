@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 1. 在 Shadowrocket 首页添加节点订阅，选中一个可用节点。
 2. 打开「配置」，点右上角「+」，粘贴上方地址，下载并启用配置。也可以扫描二维码获取相同地址。
 3. 将首页「全局路由」设为「配置」。在策略组中打开 **🚀 节点选择**，按下表选择一种方式。
-4. 从旧版升级时，更新主配置和规则集。检查下方 10 份平台规则和两份个人规则是否均已加载。检查 **🐟 漏网之鱼**、**🛠 开发服务**、Apple、微软、购物和金融组均选中 `DIRECT`。
+4. 从旧版升级时请注意，本版更换了 Telegram、YouTube、BiliBili、GitLab 和 Atlassian 的下载地址，请先更新主配置，再刷新规则集。检查 **🐟 漏网之鱼**、**🛠 开发服务**、Apple、微软、购物和金融组均选中 `DIRECT`。
 
 | 主节点选择 | 生效方式 |
 | --- | --- |
@@ -105,28 +105,37 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 - **同一个 App 出现多个出口**　区分账户、第三方登录和图片等域名。优先检查实际登录请求，按需添加精确例外。
 - **想确认出口是否稳定**　先确认测试网站命中主节点，再比较重连、切换 Wi-Fi 与蜂窝网络、刷新订阅前后的公网 IP。单次网页测试只能说明该次请求的出口。
 
-## 外部规则审查
+## 第三方规则与本地修订
 
-2026-12-25 核对了主配置直接引用的 9 份外部列表。它们跟随 blackmatrix7 的 `master` 分支，核对时的[上游快照为 0b6897d](https://github.com/blackmatrix7/ios_rule_script/tree/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket)。下表日期取自文件头，条数按非空、非注释行计算。手机本地缓存需单独刷新。
+2026-12-25 对照 [blackmatrix7 上游快照](https://github.com/blackmatrix7/ios_rule_script/tree/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket) 核对了 9 份第三方规则。现在共加载 37 份列表，其中 33 份由本仓库提供，4 份直接引用上游。下表条数不计空行与注释。
 
-| 列表 | 上游更新时间 | 条数 | 策略与检查结果 |
+### 本仓库维护的 5 份修订版
+
+| 文件 | 上游 → 本版 | 修订内容 |
+| --- | ---: | --- |
+| [Telegram](./Telegram.list) | 40 → 33 | 保留 19 个服务域名后缀。按 [Telegram 官方清单](https://core.telegram.org/resources/cidr.txt) 写入 9 个 IPv4 和 5 个 IPv6 网段，移除宽泛 ASN、关键词和部分第三方客户端规则。 |
+| [YouTube](./YouTube.list) | 190 → 177 | 仅按域名匹配，移除关键词和 User-Agent。重复的两个域名后缀和三个 IP 段由 [Google.list](./Google.list) 处理。 |
+| [BiliBili](./BiliBili.list) | 127 → 122 | 移除 4 条 User-Agent 匹配和重复的 `203.107.1.0/24` 直连规则。该网段仍由 BlockHttpDNS 拦截。 |
+| [GitLab](./GitLab.list) | 6 → 4 | 保留 GitLab 和资源域名，Gitter 不再跟随开发服务组。 |
+| [Atlassian](./Atlassian.list) | 5 → 4 | 保留 Atlassian、Bitbucket 和 Trello，其他平台共用的 `statuspage.io` 不再跟随开发服务组。 |
+
+这 5 份文件不会自动跟随上游变动。维护 Telegram 时需同时核对官方 IPv4 和 IPv6 网段。如果第三方客户端的独立服务无法直连，可根据连接记录将对应主机加入 [Personal_Proxy.list](./Personal_Proxy.list)。
+
+### 直接引用上游的 4 份列表
+
+这些地址跟随上游 `master` 分支。下表日期取自核对时的文件头，客户端缓存时间可能不同。
+
+| 列表 | 上游日期 | 条数 | 用途 |
 | --- | --- | ---: | --- |
-| Lan.list | 2026-10-20 | 142 | 私有网络。覆盖 IPv6 回环、唯一本地、链路本地及组播。 |
-| BlockHttpDNS.list | 2025-06-06 | 63 | 默认拒绝，包含 4 条 IPv6 地址。微信和个人例外优先。 |
-| BiliBili.list | 2025-06-06 | 127 | 国内服务。与上面的拦截表均含 `203.107.1.0/24`，直接访问该 IP 段时拦截优先。 |
-| YouTube.list | 2025-06-06 | 190 | 主节点。与 Google 重复的地址段走相同策略。关键词 `youtube` 可能匹配第三方域名。 |
-| Telegram.list | 2025-09-10 | 40 | 主节点。含第三方客户端、ASN 和较宽的 IP 段，建议优先复核。 |
-| GitLab.list | 2025-06-06 | 6 | 开发服务，默认直连。包含 Gitter。 |
-| Atlassian.list | 2025-06-06 | 5 | 开发服务，默认直连。切换该组也影响使用 `statuspage.io` 的其他服务。 |
-| China_Domain.list | 2026-06-22 | 3689 | 国内域名表。TikTok、海外服务和共享域名例外先匹配。 |
-| China.list | 2026-06-22 | 63 | 国内补充规则，含 `.cn`、`.ms` 和关键词。与上一份表配套，共 3752 条。 |
-
-**Telegram 覆盖范围**　[上游列表](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket/Telegram/Telegram.list) 的 `91.108.0.0/16` 和 `2a0a:f280::/29` 比 [Telegram 公布的网段](https://core.telegram.org/resources/cidr.txt) 更宽。官方列出的 `91.105.192.0/23` 和 `185.76.151.0/24` 未显式列入其 CIDR 规则，仍可能通过域名或 ASN 命中。本次保留现有规则，避免在没有连接记录的情况下改变第三方客户端的分流。
-
-**本仓库维护的列表**　其余 28 份由本仓库提供，不随外部项目自动更新。[Google.list](./Google.list) 与上游 2026-05-12 版本相比，保留了全部非关键词规则，去掉 5 条宽泛关键词，另有 28 条本地规则。直接覆盖会丢失定制。
+| Lan.list | 2026-10-20 | 142 | 私有网络，覆盖 IPv6 回环、唯一本地、链路本地和组播。 |
+| BlockHttpDNS.list | 2025-06-06 | 63 | HTTPDNS 拦截，含 4 条 IPv6 地址。微信和个人例外优先。 |
+| China_Domain.list | 2026-06-22 | 3689 | 国内域名，优先级低于已配置的海外服务和共享域名例外。 |
+| China.list | 2026-06-22 | 63 | 国内补充规则，含 `.cn`、`.ms` 和关键词。与国内域名表配套使用。 |
 
 ## 来源与许可
 
 基于 [LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)，使用 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的第三方规则，部分 AI 规则参考 [iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)。新增平台域名参考 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/master/data)，筛选后由本仓库维护。其余外部规则集会独立更新。
 
-[MIT 许可证](./LICENSE) · [原作者的 Clash 配置](https://github.com/LingJingMaster/Clash-Rules)
+上述 5 份修订版保留上游署名和 [GPL v2 许可证](./LICENSES/blackmatrix7-GPL-2.0.txt)，各文件头附原始版本地址和修改日期。
+
+[项目 MIT 许可证](./LICENSE) · [原作者的 Clash 配置](https://github.com/LingJingMaster/Clash-Rules)
