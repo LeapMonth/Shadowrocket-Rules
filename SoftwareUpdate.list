@@ -1,0 +1,25 @@
+# Software downloads only. Shared CDN hosts are matched individually.
+# Clash Verge Rev 2.6 and earlier update mirrors
+DOMAIN,update.hwdns.net
+DOMAIN,gh-proxy.org
+DOMAIN,download.clashverge.dev
+DOMAIN,gh-proxy.com
+
+# GitHub release assets. github.com itself remains in GitHub.list.
+DOMAIN,release-assets.githubusercontent.com
+DOMAIN,objects.githubusercontent.com
+
+# VS Code application and extension downloads, not Microsoft login
+DOMAIN,update.code.visualstudio.com
+DOMAIN,vscode.download.prss.microsoft.com
+DOMAIN,download.visualstudio.microsoft.com
+DOMAIN-SUFFIX,vscode-cdn.net
+
+# Chrome updater and downloads
+DOMAIN,update.googleapis.com
+DOMAIN,dl.google.com
+DOMAIN,edgedl.me.gvt1.com
+DOMAIN,tools.google.com
+
+# iTerm2 appcast and releases
+DOMAIN,iterm2.com

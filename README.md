@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 1. 在 Shadowrocket 首页添加节点订阅，选中一个可用节点。
 2. 打开「配置」，点右上角「+」，粘贴上方地址，下载并启用配置。也可以扫描二维码获取相同地址。
 3. 将首页「全局路由」设为「配置」。在策略组中打开 **🚀 节点选择**，按下表选择一种方式。
-4. 从旧版升级时请注意，本版更换了 Telegram、YouTube、BiliBili、GitLab 和 Atlassian 的下载地址，请先更新主配置，再刷新规则集。检查 **🐟 漏网之鱼**、**🛠 开发服务**、Apple、微软、购物和金融组均选中 `DIRECT`。
+4. 从旧版升级时请注意，本版新增了软件更新和开发依赖两份规则，请先更新主配置，再刷新规则集。检查 **🐟 漏网之鱼**、**🛠 开发服务**、Apple、微软、购物和金融组均选中 `DIRECT`。
 
 | 主节点选择 | 生效方式 |
 | --- | --- |
@@ -42,12 +42,20 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 | 购物与支付 | 直连 | Amazon 美国站、eBay、PayPal、Wise、Stripe 等。Amazon Pay 跟随海外购物。 |
 | 银行与券商 | 直连 | 美国银行、香港银行、汇丰和券商可分组调整。渣打按主机名匹配，`www.sc.com` 的其他地区页面也会命中香港银行组。 |
 | 其他邮件 | 直连 | 规则覆盖的 Yahoo、Yandex 等邮件端点 |
+| [📦 软件更新](./SoftwareUpdate.list) | 主节点 | Clash Verge 新旧镜像、GitHub 发布资源、VS Code、Chrome 和 iTerm2 下载 |
+| [🧰 开发依赖](./DevDependencies.list) | 主节点 | Homebrew、GHCR、PyPI、Cargo、Rust、Go 模块和 Maven Central |
 | 🛠 开发服务 | 直连 | GitLab、npm、Jira、Trello、Bitbucket、AWS 控制台等。切换此组会影响整组服务。 |
 | Google、Gmail、YouTube、Gemini | 主节点 | 同一入口，无需分别设置 |
 | ChatGPT、Claude、Telegram、GitHub 等 | 主节点 | [GitHub 专用列表](./GitHub.list) 不含 npm。AI 规则保留已知业务主机，移除了通用日志、客服和部分共享语音域名。 |
 | TikTok、Meta、X 等 | 主节点 | 见下方平台清单。抖音及其国内媒体域名仍默认直连。 |
 | HTTPDNS、部分 WebRTC 流量 | 拒绝 | 微信 DNS 和个人规则可以例外放行 HTTPDNS。指定 UDP 端口的国内流量优先放行 |
 | 🐟 漏网之鱼 | 直连 | 其余未匹配请求。可切换到主节点或拒绝。 |
+
+## 下载分流
+
+「📦 软件更新」与「🧰 开发依赖」可独立切换为直连。个人规则与 HTTPDNS 拦截仍优先。Apple、微软账户、npm、AWS 和兜底策略不变。若公共代理被限流，可只将对应下载组切换为 `DIRECT`。
+
+规则按主机名匹配。同一主机上的其他请求也会跟随该组，例如 `pypi.org` 页面和 `ghcr.io` 上的非 Homebrew 镜像。GitHub 主站、Raw 和第三方重定向按各自域名分流，不保证仅切换一个组就能改变整个下载链路。
 
 ## 海外平台代理清单
 
@@ -82,7 +90,7 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 
 1. 优先处理指定 UDP 端口、显式拦截和局域网。微信的 `dns.weixin.qq.com`、`dns.weixin.qq.com.cn` 和 `119.29.29.98/31` 使用国内服务组，默认允许访问这两个域名和两个 IP。
 2. 个人直连、个人代理先于通用 HTTPDNS 拦截。添加例外可能放行应用自己的 DNS 请求，建议按具体主机名配置。
-3. 微信、百度、淘宝等高频国内服务优先。随后匹配开发工具、购物、金融、Apple、AI 与微软，再处理 TikTok、海外社交和通信平台、Google、GitHub 等服务及其他邮件。
+3. 先匹配软件更新和开发依赖，再匹配微信、百度、淘宝等高频国内服务。随后匹配开发工具、购物、金融、Apple、AI 与微软，再处理 TikTok、海外社交和通信平台、Google、GitHub 等服务及其他邮件。
 4. 国内域名表放在明确的服务规则之后，避免 `.cn`、`aliyuncs.com` 等宽泛后缀覆盖 Google 和代码托管服务。未归类的 `windows.net` 和 `akadns.net` 主机跟随漏网之鱼。
 5. 其余请求先查国内域名和国内规则，再按 `GEOIP,CN` 判断。国内目标走国内服务，其余交给漏网之鱼。两组默认都直连，临时调整兜底时国内流量仍可保持直连。
 
@@ -107,7 +115,7 @@ https://raw.githubusercontent.com/LeapMonth/Shadowrocket-Rules/refs/heads/main/S
 
 ## 第三方规则与本地修订
 
-2026-12-25 对照 [blackmatrix7 上游快照](https://github.com/blackmatrix7/ios_rule_script/tree/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket) 核对了 9 份第三方规则。现在共加载 37 份列表，其中 33 份由本仓库提供，4 份直接引用上游。下表条数不计空行与注释。
+2026-12-25 对照 [blackmatrix7 上游快照](https://github.com/blackmatrix7/ios_rule_script/tree/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket) 核对了 9 份第三方规则。现在共加载 39 份列表，其中 35 份由本仓库提供，4 份直接引用上游。下表条数不计空行与注释。
 
 ### 本仓库维护的 5 份修订版
 

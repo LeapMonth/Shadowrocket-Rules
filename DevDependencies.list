@@ -1,0 +1,22 @@
+# Homebrew metadata and GitHub Packages
+DOMAIN,formulae.brew.sh
+DOMAIN,brew.sh
+DOMAIN,ghcr.io
+DOMAIN,pkg-containers.githubusercontent.com
+
+# Python packages (exclude upload.pypi.org)
+DOMAIN,pypi.org
+DOMAIN,files.pythonhosted.org
+
+# Cargo registry, crate downloads and Rust toolchains
+DOMAIN,index.crates.io
+DOMAIN,static.crates.io
+DOMAIN,static.rust-lang.org
+
+# Go module proxy and checksum database
+DOMAIN,proxy.golang.org
+DOMAIN,sum.golang.org
+
+# Maven Central
+DOMAIN,repo.maven.apache.org
+DOMAIN,repo1.maven.org
